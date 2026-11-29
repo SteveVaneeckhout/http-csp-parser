@@ -7,8 +7,16 @@ Made with Claude.ai
 
 ## Install
 
+This package is not on npm. Install it from GitHub, pinned to a release tag:
+
 ```bash
-npm install http-csp-parser
+npm install "github:SteveVaneeckhout/http-csp-parser#semver:^2.0.0"
+```
+
+npm 12 and newer refuse git dependencies by default. Allow the ones listed in your project's own `package.json` with this line in the project's `.npmrc`:
+
+```ini
+allow-git=root
 ```
 
 Requires Node.js **26.13** or newer (ESM-only).
@@ -169,7 +177,7 @@ const result = parse(
   "default-src 'self' 'unsafe-inline'; default-src 'self'; widget-src *; script-src 'unsafe-eval' https:; upgrade-insecure-requests https:",
 );
 // errors:   duplicate-directive, unknown-directive, no-value-directive-with-arguments
-// warnings: unsafe-inline, wildcard-source, unsafe-eval, broad-scheme, missing-default-src-or-script-src
+// warnings: unsafe-inline, wildcard-source, unsafe-eval, broad-scheme
 ```
 
 ## What the parser does _not_ do
